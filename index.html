@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaRosalía.code — Academia & Simulacros Técnico Informático</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb orb-cyan"></div>
+    <div class="glow-orb orb-violet"></div>
+    <div class="glow-orb orb-emerald"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">&lt;/&gt;</div>
+      <div>
+        <div class="brand-row">
+          <h1>LaRosalía<span class="brand-code">.code</span></h1>
+          <span class="ai-chip">STUDIO v2</span>
+        </div>
+        <p class="subtitle">De cero absoluto a Técnico Informático · C · C++ · Java · C# · Jakarta EE · .NET</p>
+      </div>
+    </div>
+
+    <nav class="mode-nav" aria-label="Secciones principales">
+      <button id="nav-unblock-btn" class="mode-tab" data-view="unblock" type="button">
+        <span class="tab-icon">🧠</span>
+        <span>Entender los 4 Lenguajes</span>
+      </button>
+      <button id="nav-study-btn" class="mode-tab active" data-view="study" type="button">
+        <span class="tab-icon">⚡</span>
+        <span>Temario Guiado</span>
+        <span id="nav-lessons-pill" class="tab-pill">43</span>
+      </button>
+      <button id="nav-cheats-btn" class="mode-tab" data-view="cheats" type="button">
+        <span class="tab-icon">🧬</span>
+        <span>Chuletas &amp; Siglas</span>
+      </button>
+      <button id="nav-sim-btn" class="mode-tab mode-tab-accent" data-view="sim" type="button">
+        <span class="tab-icon">🎯</span>
+        <span>Simulacros &amp; Supuestos</span>
+        <span class="tab-pill tab-pill-hot">60 + 2</span>
+      </button>
+    </nav>
+
+    <div class="stats">
+      <div class="progress-wrap" aria-label="Progreso del curso">
+        <div class="progress-meta">
+          <span id="progress-label">0 / 39 completadas</span>
+          <span id="xp-badge" class="xp-badge">0 XP</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <button id="reset-progress-btn" class="btn btn-ghost btn-sm" type="button" title="Reiniciar progreso guardado">
+        ↺
+      </button>
+    </div>
+  </header>
+
+  <main id="main-layout" class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Índice del temario">
+      <button id="sidebar-sim-cta" class="sim-cta-banner" type="button">
+        <div class="sim-cta-top">
+          <span class="sim-cta-badge">MODO EXAMEN INAP</span>
+          <span class="sim-cta-arrow">→</span>
+        </div>
+        <strong>Ir a Simulacros Oficiales</strong>
+        <span>50 preguntas · Nota A − E/3 · Explicadas</span>
+      </button>
+
+      <div class="sidebar-search-wrap">
+        <input
+          id="lesson-search"
+          class="sidebar-search"
+          type="search"
+          placeholder="Filtrar tema, sigla, lenguaje..."
+          aria-label="Filtrar lecciones"
+        />
+      </div>
+
+      <div class="sidebar-head-row">
+        <h2 class="sidebar-title">Índice libre (sin bloqueo)</h2>
+        <span class="sidebar-hint">Pulsa ✓ para marcar</span>
+      </div>
+
+      <nav id="lesson-list" class="lesson-list"></nav>
+    </aside>
+
+    <section id="lesson-workspace" class="workspace" aria-live="polite">
+      <div class="card lesson-header">
+        <div class="lesson-topbar">
+          <div class="lesson-pills">
+            <span id="lesson-module" class="module-pill"></span>
+            <span id="lesson-lang-pill" class="lang-pill"></span>
+          </div>
+          <div class="lesson-nav-mini">
+            <button id="toggle-complete-btn" class="btn btn-check-toggle btn-sm" type="button">
+              <span id="toggle-complete-icon">○</span>
+              <span id="toggle-complete-text">Marcar vista</span>
+            </button>
+            <button id="prev-lesson-top" class="btn btn-ghost btn-sm" type="button" title="Lección anterior">←</button>
+            <button id="next-lesson-top" class="btn btn-ghost btn-sm" type="button" title="Siguiente lección">→</button>
+          </div>
+        </div>
+
+        <h2 id="lesson-title"></h2>
+
+        <div id="lesson-analogy" class="analogy-box"></div>
+
+        <div id="lesson-explanation" class="explanation-rich"></div>
+
+        <div id="example-block" class="ide-window example-window hidden">
+          <div class="ide-bar">
+            <div class="ide-dots" aria-hidden="true">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-amber"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span id="example-filename" class="ide-filename">ejemplo.java</span>
+            <div class="editor-actions">
+              <button id="translate-example-btn" class="btn btn-ai btn-xs" type="button">🗣️ Traducir línea a línea</button>
+              <button id="copy-example-btn" class="btn btn-ghost btn-xs" type="button">Copiar snippet</button>
+            </div>
+          </div>
+          <pre id="example-code" class="ide-pre"></pre>
+          <div id="example-translation" class="human-translation hidden"></div>
+        </div>
+
+        <div id="exam-traps-box" class="traps-box hidden">
+          <div class="traps-head">⚡ Radar de Examen Oficial (Claves y Trampas Típicas)</div>
+          <ul id="exam-traps-list" class="traps-list"></ul>
+        </div>
+      </div>
+
+      <div class="card quiz-card">
+        <div class="card-head">
+          <div class="step-title">
+            <span class="step-num">01</span>
+            <h3>Pregunta Tipo Test de Oposición</h3>
+          </div>
+          <span id="quiz-status" class="status-tag">Pendiente</span>
+        </div>
+        <p id="quiz-question" class="quiz-question"></p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback" class="feedback hidden"></div>
+      </div>
+
+      <div class="card lab-card">
+        <div class="card-head">
+          <div class="step-title">
+            <span class="step-num">02</span>
+            <h3>Laboratorio de Código &amp; Simulador</h3>
+          </div>
+          <span id="code-status" class="status-tag">Pendiente</span>
+        </div>
+        <p id="practice-prompt" class="practice-prompt"></p>
+
+        <div class="ide-window editor-shell">
+          <div class="ide-bar">
+            <div class="ide-left">
+              <div class="ide-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-amber"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span id="editor-lang" class="ide-filename"></span>
+            </div>
+            <div class="editor-actions">
+              <button id="hint-btn" class="btn btn-ghost btn-xs" type="button">💡 Pista</button>
+              <button id="solve-btn" class="btn btn-ai btn-xs" type="button" title="Autocompletar código correcto">✨ Generar solución</button>
+              <button id="reset-code-btn" class="btn btn-ghost btn-xs" type="button">↺ Restaurar</button>
+              <button id="run-btn" class="btn btn-primary btn-sm" type="button">▶ Compilar y Ejecutar</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+            <textarea id="code-editor" class="code-editor" spellcheck="false" aria-label="Editor de código"></textarea>
+          </div>
+        </div>
+
+        <div class="console-shell">
+          <div class="console-bar">
+            <span>❯ terminal://larosalia-runtime</span>
+            <span class="console-shortcut">Atajo: Ctrl + Enter</span>
+          </div>
+          <pre id="console-output" class="console-output">Esperando ejecución... Pulsa "▶ Compilar y Ejecutar".</pre>
+        </div>
+
+        <div id="practice-feedback" class="feedback hidden"></div>
+
+        <div class="lesson-footer">
+          <button id="prev-lesson-btn" class="btn btn-ghost" type="button">← Lección anterior</button>
+          <button id="next-lesson-btn" class="btn btn-success" type="button">Siguiente lección →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="unblock-panel" class="workspace full-panel hidden" aria-live="polite"></section>
+    <section id="cheats-panel" class="workspace full-panel hidden" aria-live="polite"></section>
+    <section id="sim-panel" class="workspace full-panel hidden" aria-live="polite"></section>
+  </main>
+
+  <script>window.CURRICULUM = [];</script>
+  <script src="data/fase1.js"></script>
+  <script src="data/fase2.js"></script>
+  <script src="data/fase3.js"></script>
+  <script src="data/fase4.js"></script>
+  <script src="data/guia_estudio.js"></script>
+  <script src="data/simulacro.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
