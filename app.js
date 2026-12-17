@@ -5,6 +5,7 @@ const SIM_BANK = window.SIMULACRO_QUESTIONS || [];
 const SUPUESTOS = window.SUPUESTOS_PRACTICOS || [];
 const CHEATS = window.CHEATSHEETS || { languages: [], platforms: [], glossary: [] };
 const UNBLOCKER = window.LANGUAGE_UNBLOCKER || { siblings: [], symbols: [], rosetta: [] };
+const ILLUSTRATIONS = window.LESSON_ILLUSTRATIONS || {};
 
 function loadState() {
   try {
@@ -63,7 +64,11 @@ const el = {
   lessonLangPill: document.getElementById("lesson-lang-pill"),
   lessonTitle: document.getElementById("lesson-title"),
   lessonAnalogy: document.getElementById("lesson-analogy"),
+  lessonIllustration: document.getElementById("lesson-illustration"),
   lessonExplanation: document.getElementById("lesson-explanation"),
+  examTermWrap: document.getElementById("exam-term-wrap"),
+  examTermBtn: document.getElementById("exam-term-btn"),
+  examTermBox: document.getElementById("exam-term-box"),
   exampleBlock: document.getElementById("example-block"),
   exampleFilename: document.getElementById("example-filename"),
   exampleCode: document.getElementById("example-code"),
@@ -104,9 +109,16 @@ function escapeHtml(str) {
 }
 
 function formatRichText(str) {
-  return escapeHtml(str)
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+  const codeSlots = [];
+  const escaped = escapeHtml(str).replace(/`([^`]+)`/g, (_, code) => {
+    const idx = codeSlots.length;
+    codeSlots.push(`<code class="inline-code">${code}</code>`);
+    return `\u0000CODE${idx}\u0000`;
+  });
+  const formatted = escaped
+    .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^\w*])\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)/g, "$1<em>$2</em>");
+  return formatted.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codeSlots[Number(idx)]);
 }
 
 function highlightCode(raw) {
@@ -175,47 +187,156 @@ function updateStats() {
 function explainSingleLine(rawLine) {
   const line = rawLine.trim();
   if (!line) return null;
-  if (/^\/\//.test(line) || /^\/\*/.test(line)) return "Nota explicativa para humanos (el ordenador la ignora).";
-  if (/^[{}]+$/.test(line) || line === "};") return "Cierra el bloque de instrucciones anterior.";
-  if (/^#include/.test(line)) return "En C/C++: carga una caja de herramientas estándar antes de compilar.";
-  if (/^(import|using)\s+/.test(line)) return "Trae librerías/paquetes ya hechos para no reinventar la rueda.";
-  if (/^package\s+/.test(line)) return "Indica la carpeta lógica donde está guardado este archivo Java.";
-  if (/^@(WebServlet|Path|Route)|^\[Route/.test(line)) return "Etiqueta la dirección URL web en la que escuchará este código.";
-  if (/^@(GET|POST|PUT|DELETE)|^\[Http(Get|Post|Put|Delete)/.test(line)) return "Indica qué verbo HTTP web activa este método (leer, crear, borrar...).";
-  if (/^@Entity/.test(line)) return "Dice a JPA/Hibernate que esta clase representa una tabla SQL.";
-  if (/^@Id/.test(line)) return "Marca este dato como la clave primaria única (PK) de la tabla.";
-  if (/^@(Inject|PersistenceContext)/.test(line)) return "Pide al servidor Jakarta EE que conecte e inyecte esta pieza automáticamente.";
-  if (/^@Transactional/.test(line)) return "Todo o nada (ACID): si algo falla dentro, deshace todos los cambios en BBDD.";
-  if (/^@RolesAllowed|^\[Authorize/.test(line)) return "Candado de seguridad: solo deja pasar a usuarios con el rol exigido.";
-  if (/^\[ApiController\]/.test(line)) return "Convierte la clase C# en una API REST con validación automática.";
-  if (/int\s+main\s*\(|static\s+void\s+[Mm]ain\s*\(/.test(line)) return "Puerta principal por donde arranca la ejecución del programa.";
-  if (/^(public\s+)?(abstract\s+|final\s+|sealed\s+)?class\s+/.test(line)) {
-    return /extends|:/.test(line)
-      ? "Define un molde (clase) que hereda propiedades y métodos de otra clase."
-      : "Define un nuevo molde (clase) para fabricar objetos.";
+  if (/^\/\//.test(line) || /^\/\*/.test(line) || /^\*/.test(line)) {
+    return "Es una nota escrita para ti (el ordenador se la salta por completo).";
   }
-  if (/^interface\s+/.test(line)) return "Define un contrato de métodos obligatorios sin estado propio.";
-  if (/^(typedef\s+)?struct\b/.test(line)) return "Agrupa varios datos relacionados dentro de una misma ficha (struct).";
-  if (/printf\s*\(|std::cout|System\.out\.print|Console\.Write/.test(line)) return "Muestra un mensaje o resultado por pantalla.";
-  if (/malloc\s*\(/.test(line)) return "Alquila memoria dinámica manualmente en el almacén (Heap) en C.";
-  if (/\bfree\s*\(/.test(line)) return "Devuelve al sistema la memoria alquilada con malloc (evita fugas).";
-  if (/delete(\[\])?\s+/.test(line)) return "En C++: destruye el objeto/array dinámico y libera su RAM.";
-  if (/\bnew\s+\w+/.test(line)) return "Fabrica en memoria (Heap) un objeto real usando su molde.";
-  if (/^for\s*\(/.test(line)) return "Bucle repetitivo con contador (inicio; condición de parada; avance).";
-  if (/^while\s*\(/.test(line)) return "Repite el bloque mientras la condición entre paréntesis siga siendo cierta.";
-  if (/^do\s*\{?$/.test(line)) return "Entra al menos 1 vez obligatoria al bloque antes de comprobar el while.";
-  if (/^if\s*\(/.test(line)) return "Toma una decisión: solo entra aquí si la pregunta entre paréntesis es verdadera.";
-  if (/^switch\s*\(/.test(line)) return "Mira el valor de la variable y salta al 'case' que coincida.";
-  if (/^case\s+/.test(line)) return "Si el valor coincide con este caso, ejecuta estas líneas.";
-  if (/^break\s*;/.test(line)) return "Frena y sale inmediatamente del switch o del bucle.";
-  if (/^try\b/.test(line)) return "Intenta ejecutar este código vigilando por si ocurre algún error.";
-  if (/}\s*catch|^catch\b/.test(line)) return "Red de seguridad: si falló el try, captura el error sin colgar el programa.";
-  if (/}\s*finally|^finally\b/.test(line)) return "Bloque que se ejecuta SIEMPRE al terminar, haya habido error o no.";
-  if (/\.Where\s*\(|\.AsNoTracking\s*\(|\.ToList/.test(line)) return "Consulta de datos LINQ en C# (filtra registros de forma segura sin escribir SQL a mano).";
-  if (/^return\b/.test(line)) return "Termina la función entregando este resultado de vuelta.";
-  if (/\*\s*\w+\s*=|int\s*\*/.test(line)) return "Operación con puntero (*): trabaja con la dirección o el valor apuntado en memoria.";
-  if (/=/.test(line)) return "Guarda o actualiza el valor de la derecha dentro de la variable de la izquierda.";
-  return "Instrucción o declaración de estructura del programa.";
+  if (/^[{}]+$/.test(line) || line === "};") {
+    return "Cierra la cajita o bloque que abrimos unas líneas arriba.";
+  }
+  if (/^#include/.test(line)) {
+    return "Abre una caja de herramientas ya hecha de C/C++ para poder usar sus piezas aquí.";
+  }
+  if (/^using\s+namespace\s+std/.test(line)) {
+    return "Atajo para no tener que escribir 'std::' delante de cada herramienta estándar de C++.";
+  }
+  if (/^(import|using)\s+/.test(line)) {
+    return "Trae herramientas que ya fabricó otro programador para no empezar de cero.";
+  }
+  if (/^package\s+/.test(line)) {
+    return "Dice en qué carpeta del proyecto vive este archivo Java.";
+  }
+  if (/^@(WebServlet|Path|Route)|^\[Route/.test(line)) {
+    return "Pone un cartel en la puerta con la dirección web (URL) que atiende este código.";
+  }
+  if (/^@(GET|POST|PUT|DELETE)|^\[Http(Get|Post|Put|Delete)/.test(line)) {
+    return "Indica qué acción del cliente activa este código (pedir datos, enviar, borrar...).";
+  }
+  if (/^@Entity/.test(line)) {
+    return "Pegatina mágica: avisa a Java de que esta ficha corresponde a una tabla de la base de datos.";
+  }
+  if (/^@Id/.test(line)) {
+    return "Señala cuál es el DNI único de cada fila (la clave primaria).";
+  }
+  if (/^@(NotNull|Size|Email|Valid)|^\[(Required|StringLength|EmailAddress)/.test(line)) {
+    return "Regla de control en la puerta: comprueba que el dato del usuario cumple el formato.";
+  }
+  if (/^@(Inject|PersistenceContext)/.test(line)) {
+    return "Le dice al servidor: 'tráeme tú esta pieza ya lista, no la fabrico yo a mano'.";
+  }
+  if (/^@Transactional/.test(line)) {
+    return "Modo todo-o-nada: si algo sale mal a mitad, deshace todo como si nada hubiera pasado.";
+  }
+  if (/^@RolesAllowed|^\[Authorize/.test(line)) {
+    return "Portero de seguridad: solo deja pasar a quien tenga el permiso o rol correcto.";
+  }
+  if (/^\[ApiController\]/.test(line)) {
+    return "Activa el modo API web inteligente en C# (revisa errores automáticamente).";
+  }
+  if (/^\[ValidateAntiForgeryToken\]/.test(line)) {
+    return "Pide un ticket secreto para asegurarse de que el formulario vino de tu propia web (frena CSRF).";
+  }
+  if (/^@Override/.test(line)) {
+    return "Avisa de que este hijo está cambiando a su manera un comportamiento heredado del padre.";
+  }
+  if (/int\s+main\s*\(|static\s+void\s+[Mm]ain\s*\(/.test(line)) {
+    return "El botón de encendido: aquí es exactamente donde empieza a correr el programa.";
+  }
+  if (/^(public\s+|private\s+|protected\s+)?(abstract\s+|final\s+|sealed\s+)?class\s+/.test(line)) {
+    return /extends|:/.test(line)
+      ? "Crea un molde nuevo (clase) que hereda lo que ya tenía otro molde padre."
+      : "Crea un molde (clase) que describe cómo serán los objetos que fabriquemos.";
+  }
+  if (/^(public\s+)?interface\s+/.test(line)) {
+    return "Escribe un contrato con los botones obligatorios que deberá tener quien lo firme.";
+  }
+  if (/^(typedef\s+)?struct\b/.test(line)) {
+    return "Crea una ficha para guardar varios datos juntos bajo un mismo nombre.";
+  }
+  if (/^template\s*</.test(line)) {
+    return "Crea un molde comodín que sirve para cualquier tipo de dato (números, textos...).";
+  }
+  if (/printf\s*\(|std::cout|System\.out\.print|Console\.Write/.test(line)) {
+    return "Saca un mensaje o resultado por la pantalla para que puedas leerlo.";
+  }
+  if (/malloc\s*\(/.test(line)) {
+    return "Pide al ordenador que te alquile un trozo de memoria grande (Heap) en C.";
+  }
+  if (/\bfree\s*\(/.test(line)) {
+    return "Devuelve la memoria que alquilaste con malloc para no dejar basura ocupando espacio.";
+  }
+  if (/delete(\[\])?\s+/.test(line)) {
+    return "En C++: borra el objeto que creaste con 'new' y deja libre su memoria.";
+  }
+  if (/\bnew\s+\w+/.test(line)) {
+    return "Usa el molde para fabricar un objeto de verdad y guardarlo en memoria.";
+  }
+  if (/^for\s*\(/.test(line)) {
+    return "Bucle con cuentavueltas: repite lo de dentro diciendo dónde empieza, cuándo para y cómo avanza.";
+  }
+  if (/^while\s*\(/.test(line)) {
+    return "Repite lo de dentro una y otra vez mientras la condición siga siendo verdad.";
+  }
+  if (/^do\s*\{?$/.test(line)) {
+    return "Haz lo de dentro al menos una vez y luego ya preguntas si repites.";
+  }
+  if (/^else\s+if\s*\(/.test(line)) {
+    return "Si lo anterior no se cumplió, prueba esta otra pregunta.";
+  }
+  if (/^else\b/.test(line)) {
+    return "Plan B: si nada de lo anterior fue verdad, haz esto.";
+  }
+  if (/^if\s*\(/.test(line)) {
+    return "Cruce de caminos: solo entra aquí si la pregunta del paréntesis sale verdadera.";
+  }
+  if (/^switch\s*\(/.test(line)) {
+    return "Mira qué valor tiene la variable y salta directo al cartel ('case') que coincida.";
+  }
+  if (/^case\s+/.test(line)) {
+    return "Si el valor coincide con este cartel, ejecuta las líneas que vienen ahora.";
+  }
+  if (/^default\s*:/.test(line)) {
+    return "Si no coincidió con ningún cartel anterior, entra por aquí.";
+  }
+  if (/^break\s*;/.test(line)) {
+    return "Freno de emergencia: sal de golpe de este bucle o de este switch.";
+  }
+  if (/^continue\s*;/.test(line)) {
+    return "Salta el resto de esta vuelta y pasa directamente a la siguiente.";
+  }
+  if (/^try\b/.test(line)) {
+    return "Zona con red de seguridad: intenta hacer esto vigilando por si algo falla.";
+  }
+  if (/}\s*catch|^catch\b/.test(line)) {
+    return "Si algo falló arriba, la red lo atrapa aquí para que el programa no se cierre de golpe.";
+  }
+  if (/}\s*finally|^finally\b/.test(line)) {
+    return "Se ejecuta SIEMPRE al final (haya salido bien o haya fallado), ideal para cerrar puertas.";
+  }
+  if (/\.Where\s*\(|\.AsNoTracking\s*\(|\.ToList/.test(line)) {
+    return "Filtra y trae datos usando LINQ en C# (como buscar en una lista, pero traducido a SQL).";
+  }
+  if (/^return\b/.test(line)) {
+    return "Termina esta función y entrega el resultado hacia fuera.";
+  }
+  if (/^\s*const\b|final\s+\w+/.test(line)) {
+    return "Crea una caja con candado (constante): guardas un valor y ya nadie podrá cambiarlo.";
+  }
+  if (/\*\s*\w+\s*=|int\s*\*/.test(line)) {
+    return "Trabaja con un puntero (*): usa una dirección de memoria para llegar al dato real.";
+  }
+  if (/=\s*&/.test(line)) {
+    return "Guarda la dirección en memoria (&) de una variable, como apuntar su número de casa.";
+  }
+  if (/(\+\+|--)/.test(line)) {
+    return "Suma 1 (++) o resta 1 (--) al número guardado en esa variable.";
+  }
+  if (/=/.test(line)) {
+    return "Guarda en la caja de la izquierda el resultado que hay a la derecha.";
+  }
+  if (/──►|->|│/.test(line)) {
+    return "Paso visual del recorrido o comparativa rápida para ver la idea de un vistazo.";
+  }
+  return "Define una pieza o da una orden concreta dentro del programa.";
 }
 
 function buildHumanTranslationHtml(code) {
@@ -375,8 +496,37 @@ function renderLesson() {
   el.lessonTitle.textContent = lesson.title;
   el.lessonAnalogy.innerHTML = `💡 ${formatRichText(lesson.analogy)}`;
 
+  const illus = ILLUSTRATIONS[lesson.id];
+  if (illus && el.lessonIllustration) {
+    const title = typeof illus === "string" ? "Esquema visual" : illus.title || "Esquema visual";
+    const svg = typeof illus === "string" ? illus : illus.svg;
+    const caption = typeof illus === "string" ? "" : illus.caption || "";
+    el.lessonIllustration.innerHTML = `
+      <div class="illustration-head">
+        <span class="illustration-badge">👁️ Velo por dentro · ${escapeHtml(title)}</span>
+      </div>
+      <div class="illustration-svg-wrap">${svg}</div>
+      ${caption ? `<figcaption class="illustration-caption">${formatRichText(caption)}</figcaption>` : ""}
+    `;
+    el.lessonIllustration.classList.remove("hidden");
+  } else if (el.lessonIllustration) {
+    el.lessonIllustration.classList.add("hidden");
+    el.lessonIllustration.innerHTML = "";
+  }
+
   const paragraphs = [lesson.explanation, ...(lesson.deepDive || [])];
   el.lessonExplanation.innerHTML = paragraphs.map((p) => `<p>${formatRichText(p)}</p>`).join("");
+
+  if (lesson.examDefinition && el.examTermWrap) {
+    el.examTermWrap.classList.remove("hidden");
+    el.examTermBox.classList.add("hidden");
+    el.examTermBox.innerHTML = formatRichText(lesson.examDefinition);
+    el.examTermBtn.textContent = "🔍 Ver tecnicismo de examen";
+  } else if (el.examTermWrap) {
+    el.examTermWrap.classList.add("hidden");
+    el.examTermBox.classList.add("hidden");
+    el.examTermBox.innerHTML = "";
+  }
 
   if (lesson.codeExample) {
     el.exampleBlock.classList.remove("hidden");
@@ -561,6 +711,16 @@ el.translateExampleBtn.addEventListener("click", () => {
   }
 });
 
+if (el.examTermBtn) {
+  el.examTermBtn.addEventListener("click", () => {
+    const isHidden = el.examTermBox.classList.contains("hidden");
+    el.examTermBox.classList.toggle("hidden", !isHidden);
+    el.examTermBtn.textContent = isHidden
+      ? "🔼 Ocultar tecnicismo de examen"
+      : "🔍 Ver tecnicismo de examen";
+  });
+}
+
 function goLesson(delta) {
   const next = state.currentIndex + delta;
   if (next >= 0 && next < CURRICULUM.length) {
@@ -660,6 +820,15 @@ function renderUnblocker() {
     )
     .join("");
 
+  const unblockerSvg = ILLUSTRATIONS["unblocker-family"];
+  const unblockerVisualHtml = unblockerSvg
+    ? `<figure class="illustration-card" style="margin-top:0.9rem">
+        <div class="illustration-head"><span class="illustration-badge">👁️ Velo por dentro · ${escapeHtml(unblockerSvg.title || "La familia de los 4 lenguajes")}</span></div>
+        <div class="illustration-svg-wrap">${unblockerSvg.svg}</div>
+        ${unblockerSvg.caption ? `<figcaption class="illustration-caption">${formatRichText(unblockerSvg.caption)}</figcaption>` : ""}
+      </figure>`
+    : "";
+
   el.unblockPanel.innerHTML = `
     <div class="card">
       <div class="lesson-topbar">
@@ -670,6 +839,7 @@ function renderUnblocker() {
       <p class="explanation">
         Si sientes que <strong>C, C++, Java y C#</strong> te suenan a chino, el truco es este: <strong>los cuatro comparten el mismo abecedario</strong> (llaves <code>{}</code>, punto y coma <code>;</code>, <code>if</code>, <code>for</code>, <code>int</code>). Java y C# nacieron copiando lo bueno de C y C++ pero quitando los cables peligrosos. Conoce a los 4 hermanos:
       </p>
+      ${unblockerVisualHtml}
       <div class="siblings-grid">${siblingsHtml}</div>
     </div>
 
@@ -722,9 +892,9 @@ function renderCheatsheets() {
     .map(
       (r) => `
       <tr>
-        <td><strong>${escapeHtml(r.area)}</strong></td>
-        <td>${escapeHtml(r.jakarta)}</td>
-        <td>${escapeHtml(r.dotnet)}</td>
+        <td><strong>${formatRichText(r.area)}</strong></td>
+        <td>${formatRichText(r.jakarta)}</td>
+        <td>${formatRichText(r.dotnet)}</td>
       </tr>`
     )
     .join("");
@@ -733,11 +903,11 @@ function renderCheatsheets() {
     .map(
       (r) => `
       <tr>
-        <td><strong>${escapeHtml(r.feature)}</strong></td>
-        <td>${escapeHtml(r.c)}</td>
-        <td>${escapeHtml(r.cpp)}</td>
-        <td>${escapeHtml(r.java)}</td>
-        <td>${escapeHtml(r.csharp)}</td>
+        <td><strong>${formatRichText(r.feature)}</strong></td>
+        <td>${formatRichText(r.c)}</td>
+        <td>${formatRichText(r.cpp)}</td>
+        <td>${formatRichText(r.java)}</td>
+        <td>${formatRichText(r.csharp)}</td>
       </tr>`
     )
     .join("");
@@ -750,7 +920,7 @@ function renderCheatsheets() {
           <strong>${escapeHtml(g.term)}</strong>
           <span class="lang-pill">${escapeHtml(g.cat)}</span>
         </div>
-        <p class="subtitle">${escapeHtml(g.def)}</p>
+        <p class="subtitle">${formatRichText(g.def)}</p>
       </div>`
     )
     .join("");

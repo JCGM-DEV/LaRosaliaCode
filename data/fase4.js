@@ -5,9 +5,9 @@ window.CURRICULUM.push(
     langLabel: "Java / Jakarta EE",
     title: "4.1 Ecosistema Java: JDK, JRE, JVM y Jakarta EE",
     analogy:
-      "La JVM es el intérprete simultáneo en cada país, el JRE es la cabina con sus auriculares para escuchar la obra (ejecutar), y el JDK es el estudio completo del escritor con herramientas para crear y traducir el libro.",
+      "En 1 frase fácil: La **JVM** es el intérprete que entiende Java, el **JRE** es la sala para ejecutar programas y el **JDK** es el taller completo con herramientas para programar.",
     explanation:
-      "En Java compilas código fuente (.java) con javac a Bytecode (.class), un código intermedio portátil ejecutado por la JVM (Java Virtual Machine) bajo el lema 'Write Once, Run Anywhere'. Jerarquía exacta de examen: JVM (ejecuta bytecode) ⊂ JRE (JVM + librerías estándar para ejecutar) ⊂ JDK (JRE + compilador javac, depurador y herramientas para desarrollar). En entorno empresarial nació J2EE, pasó a llamarse Java EE y, al transferirse a la Eclipse Foundation, pasó a ser Jakarta EE, obligando a cambiar el espacio de nombres de javax.* a jakarta.* (desde Jakarta EE 9).",
+      "En Java hay una muñeca rusa muy fácil: **JVM** (ejecuta el Bytecode `.class`) va dentro del **JRE** (para abrir apps Java), y el JRE va dentro del **JDK** (trae además `javac` para programar). En empresas, el antiguo **Java EE** pasó a llamarse **Jakarta EE** bajo Eclipse Foundation, y por eso todos los paquetes cambiaron de `javax.*` a **`jakarta.*`**.",
     points: 20,
     quiz: {
       question: "¿Cuál fue el cambio técnico más preguntado en la transición de Java EE a Jakarta EE 9+?",
@@ -59,9 +59,9 @@ window.CURRICULUM.push(
     langLabel: "Jakarta EE",
     title: "4.2 Arquitectura multicapa y Contenedores Jakarta EE",
     analogy:
-      "Un Contenedor Web es como una cafetería especializada en servir cafés rápidos (peticiones HTTP); un Servidor de Aplicaciones completo es un hotel de 5 estrellas con cocina, mensajería, seguridad y recepción todo en uno.",
+      "En 1 frase fácil: Un **Contenedor Web** (Tomcat) es una cafetería que sirve pedidos web rápidos; un **Servidor de Aplicaciones** (WildFly) es un hotel de 5 estrellas con cocina, mensajería y seguridad todo en uno.",
     explanation:
-      "Jakarta EE sigue una arquitectura multicapa distribuida: Capa Cliente (navegador/app) → Capa Web (Servlets/JSP/JSF) → Capa de Negocio (EJB/CDI) → Capa de Datos/EIS (JDBC/JPA + BBDD). Un Contenedor Web (Apache Tomcat, Jetty) solo implementa la parte web (Servlets/JSP); si quieres EJB, JMS o transacciones distribuidas JTA completas necesitas un Servidor de Aplicaciones Jakarta EE completo (WildFly, Payara, GlassFish, Open Liberty). También existe el perfil ligero Web Profile frente al Full Platform.",
+      "Una aplicación Jakarta EE se organiza como un restaurante en 4 capas: **Cliente** (tu navegador) → **Web** (el camarero: Servlets/REST) → **Negocio** (la cocina: EJB/CDI) → **Datos** (la despensa: base de datos). **Tomcat** y **Jetty** solo cubren la parte Web; **WildFly, Payara y GlassFish** son servidores completos.",
     points: 20,
     quiz: {
       question: "¿Cuál de los siguientes es únicamente un Contenedor Web y NO un Servidor de Aplicaciones Jakarta EE completo?",
@@ -109,9 +109,9 @@ window.CURRICULUM.push(
     langLabel: "Jakarta EE",
     title: "4.3 Componentes Jakarta EE y empaquetado (.jar, .war, .ear)",
     analogy:
-      "Un .jar es una caja de piezas sueltas, un .war es una tienda lista para abrir al público web, y un .ear es un centro comercial entero que agrupa varias tiendas y almacenes.",
+      "En 1 frase fácil: Un **`.jar`** es una caja de piezas sueltas, un **`.war`** es una tienda lista para abrir al público web y un **`.ear`** es un centro comercial entero.",
     explanation:
-      "Piezas clave de examen: 1) Servlets: clases Java que atienden HTTP con ciclo de vida init() → service() (delega en doGet/doPost) → destroy(). 2) JSP/JSF: vistas dinámicas HTML (JSF basado en componentes). 3) EJB (Enterprise JavaBeans): lógica de negocio con tipos Stateless (sin estado), Stateful (guarda estado por cliente), Singleton (una única instancia) y MDB (Message-Driven Bean, asíncrono). 4) CDI (@Inject): inyección de dependencias. 5) JNDI: directorio para localizar recursos por nombre. 6) JMS: colas/tópicos de mensajería. 7) Jakarta REST (JAX-RS): APIs REST (@Path, @GET). Empaquetado: .jar (librerías/EJB), .war (app web), .ear (app empresarial completa con varios .jar/.war).",
+      "Para no marearte con las siglas de Jakarta EE, piensa en qué hace cada pieza: **Servlet** atiende peticiones web (`init` → `service` → `destroy`), **CDI** (`@Inject`) te entrega piezas listas sin crearlas a mano, **EJB** lleva las reglas de negocio (y **MDB** escucha mensajes en segundo plano), **JMS** son colas de recados, **JNDI** es la guía telefónica de recursos y **JAX-RS** (`@Path`, `@GET`) crea APIs REST.",
     points: 25,
     quiz: {
       question: "¿Qué tipo de EJB se utiliza para procesar mensajes asíncronos procedentes de una cola JMS?",
@@ -157,9 +157,9 @@ window.CURRICULUM.push(
     langLabel: "Plataforma .NET",
     title: "4.4 Arquitectura .NET: CLR, CIL, JIT, CTS, CLS y BCL",
     analogy:
-      "La plataforma .NET es una fábrica políglota: distintos idiomas (C#, F#, VB.NET) escriben planos en un idioma común (CIL), que un capataz (CLR) traduce justo a tiempo (JIT) a la máquina de cada sistema operativo.",
+      "En 1 frase fácil: **.NET** es una fábrica políglota: distintos lenguajes (`C#`, `F#`, `VB.NET`) se traducen al mismo idioma intermedio (**CIL**) y un motor común (**CLR**) los hace funcionar en cualquier sistema.",
     explanation:
-      "Evolución: .NET Framework (solo Windows, legado) → .NET Core (multiplataforma, open source) → .NET 5/6/8+ (unificado). Siglas clave: CLR (Common Language Runtime, el motor de ejecución que gestiona memoria/GC y seguridad), CIL/MSIL (Common Intermediate Language, código intermedio compilado), JIT (Just-In-Time compiler, traduce CIL a código máquina al ejecutar), CTS (Common Type System, tipos comunes entre lenguajes), CLS (Common Language Specification, reglas mínimas para interoperar entre C#/VB/F#) y BCL (Base Class Library, librería base estándar). El código se empaqueta en ensamblados (.dll o .exe) que incluyen metadatos y un manifiesto.",
+      "Al principio existía `.NET Framework` (solo Windows); hoy todo está unificado en **`.NET`** (funciona en Windows, Linux y macOS). Memoriza las 4 siglas rey: **CIL** es el código intermedio dentro del `.dll`, **CLR** es la máquina virtual que lo ejecuta, **JIT** es el turbo que traduce a ceros y unos, y **CTS/CLS** son las reglas para que varios lenguajes se entiendan entre sí.",
     points: 25,
     quiz: {
       question: "En la arquitectura .NET, ¿qué componente traduce el código intermedio CIL/MSIL a código máquina nativo en tiempo de ejecución?",
@@ -208,9 +208,9 @@ window.CURRICULUM.push(
     langLabel: "C# / ASP.NET Core",
     title: "4.5 Lenguajes .NET, NuGet y ASP.NET Core",
     analogy:
-      "NuGet es la tienda de piezas oficiales para .NET; ASP.NET Core es el taller web donde cada petición pasa por una cadena de montaje de filtros llamados Middleware.",
+      "En 1 frase fácil: **NuGet** es la tienda de piezas oficiales de .NET, y **ASP.NET Core** es una cadena de montaje donde cada visita web pasa por filtros en orden (**Middleware**).",
     explanation:
-      "Los tres lenguajes principales oficiales de .NET son C# (orientado a objetos, el estándar), F# (funcional) y VB.NET. Los paquetes y librerías se gestionan con NuGet (.nupkg). Para desarrollo web moderno se usa ASP.NET Core (ejecutado normalmente sobre el servidor Kestrel), que ofrece: patrón MVC, páginas Razor, Minimal APIs, Inyección de Dependencias (DI) integrada de serie en el contenedor (AddScoped, AddTransient, AddSingleton) y un pipeline de Middleware (UseAuthentication, UseRouting, etc.) que procesa cada petición HTTP en orden.",
+      "En .NET descargas librerías con **NuGet** y montas webs con **ASP.NET Core** (que corre sobre el servidor **Kestrel**). Lo más preguntado en el examen son los 3 tiempos de vida al inyectar piezas: **`AddTransient`** (una nueva cada vez), **`AddScoped`** (una por cada petición HTTP) y **`AddSingleton`** (una sola compartida para siempre).",
     points: 20,
     quiz: {
       question: "En ASP.NET Core, ¿qué ciclo de vida de Inyección de Dependencias crea UNA instancia nueva por cada petición HTTP?",
@@ -256,9 +256,9 @@ window.CURRICULUM.push(
     langLabel: "Java / JPA",
     title: "4.6 Persistencia en Java: JDBC vs JPA / Hibernate",
     analogy:
-      "JDBC es ir al almacén y cargar tú mismo cada caja con SQL manual; JPA/Hibernate es tener un traductor automático que convierte tus objetos Java directamente en filas de tabla.",
+      "En 1 frase fácil: **JDBC** es bajar tú al almacén y escribir el SQL a mano; **JPA / Hibernate** es un traductor mágico que guarda tus objetos Java directamente como filas de una tabla.",
     explanation:
-      "En Java existen dos niveles de acceso a datos: 1) JDBC (Java Database Connectivity): API estándar de bajo nivel con SQL directo usando Connection, PreparedStatement (evita SQL Injection) y ResultSet. 2) JPA (Jakarta Persistence API): especificación ORM (Object-Relational Mapping) implementada por proveedores como Hibernate o EclipseLink. Anotaciones clave: @Entity (tabla), @Id (clave primaria). Se gestiona con EntityManager (persist, find, merge, remove), consultas orientadas a objetos con JPQL y configuración en META-INF/persistence.xml.",
+      "Para guardar datos en Java tienes dos caminos: **JDBC** (bajo nivel: abres `Connection`, escribes SQL con `PreparedStatement` y lees `ResultSet`) o **JPA** (el estándar de pegatinas `@Entity` y `@Id` que implementa **Hibernate** para convertir objetos en tablas sin escribir SQL repetitivo).",
     points: 25,
     quiz: {
       question: "En JPA, ¿cuál es la diferencia entre JPA y Hibernate?",
@@ -304,9 +304,9 @@ window.CURRICULUM.push(
     langLabel: "C# / EF Core",
     title: "4.7 Persistencia en .NET: ADO.NET vs Entity Framework Core",
     analogy:
-      "ADO.NET con DataReader es beber agua directo del grifo conectado; DataSet es llenar una garrafa y trabajar desconectado; EF Core es abrir el grifo automático desde tus objetos C# con LINQ.",
+      "En 1 frase fácil: **`DataReader`** es beber agua directo del grifo (conectado y rápido); **`DataSet`** es llenar una garrafa (desconectado en memoria); **EF Core** es pedir datos desde C# con **LINQ**.",
     explanation:
-      "En .NET: 1) ADO.NET es la capa base de acceso a datos. Tiene modo conectado (SqlConnection + SqlCommand + SqlDataReader: solo lectura, solo hacia adelante, muy rápido) y modo desconectado (DataAdapter + DataSet: carga tablas en memoria y cierra la conexión). 2) Entity Framework Core (EF Core) es el ORM oficial de .NET. Su corazón es una clase que hereda de DbContext con propiedades DbSet<T> por cada tabla, soporta migraciones Code-First/Database-First y consultas fuertemente tipadas con LINQ.",
+      "En .NET tienes también dos niveles: **ADO.NET** (SQL directo con `DataReader` conectado o `DataSet` desconectado) y **Entity Framework Core (EF Core)**, el ORM oficial donde cada tabla es un `DbSet<T>` dentro de un `DbContext` y filtras datos con **LINQ**.",
     points: 25,
     quiz: {
       question: "¿Qué componente de ADO.NET permite leer datos en modo CONECTADO, rápido, de solo lectura y solo avance?",
@@ -352,9 +352,9 @@ window.CURRICULUM.push(
     langLabel: "Jakarta Security",
     title: "4.8 Seguridad en Jakarta EE: JAAS, Jakarta Security y JWT",
     analogy:
-      "Autenticación es enseñar el DNI en la puerta (quién eres); Autorización es comprobar si tu pulsera VIP te deja entrar al reservado (qué puedes hacer).",
+      "En 1 frase fácil: **Autenticación** es enseñar tu DNI en la puerta (quién eres); **Autorización** es comprobar si tu pulsera VIP te deja pasar al reservado (qué puedes hacer).",
     explanation:
-      "Conceptos clave: Autenticación (identidad) vs Autorización (permisos). En Java empresarial tradicional se usaba JAAS (Java Authentication and Authorization Service) mediante LoginModule y Subject/Principal. La API moderna es Jakarta Security (JSR-375), con IdentityStore y mecanismos HTTP (Basic, Form, OIDC). Para controlar acceso declarativo se usan anotaciones como @RolesAllowed(\"ADMIN\"), @PermitAll o @DenyAll. En APIs REST sin estado se reemplaza la cookie de sesión JSESSIONID por tokens JWT (JSON Web Token) u OAuth2/OpenID Connect siempre sobre TLS (HTTPS).",
+      "En Jakarta EE, antes se usaba **JAAS** y hoy **Jakarta Security**. Para proteger un método basta poner una pegatina encima como **`@RolesAllowed(\"ADMIN\")`**. Y en APIs REST modernas, en vez de guardar sesiones en el servidor, se usa una pulsera digital firmada llamada **JWT** (siempre por HTTPS).",
     points: 20,
     quiz: {
       question: "¿Cuál es la función de la anotación @RolesAllowed(\"ADMIN\") en Jakarta EE?",
@@ -400,9 +400,9 @@ window.CURRICULUM.push(
     langLabel: "Seguridad .NET",
     title: "4.9 Seguridad en .NET y defensa ante ataques web",
     analogy:
-      "Las consultas parametrizadas separan los ingredientes de la receta para que un cliente no pueda escribir una orden falsa dentro del pedido (SQL Injection).",
+      "En 1 frase fácil: Las **consultas parametrizadas** separan la receta de los ingredientes para que nadie pueda colar una orden trampa dentro de un formulario (**SQL Injection**).",
     explanation:
-      "En .NET la gestión de usuarios se realiza con ASP.NET Core Identity (hashes seguros con PBKDF2, 2FA, roles y Claims — pares clave-valor sobre el usuario—). La autorización usa [Authorize(Roles = \"...\")] o Policies, y el cifrado de secretos la Data Protection API. Defensa ante top 3 de examen: 1) SQL Injection: usar consultas parametrizadas (PreparedStatement en Java, SqlParameter o LINQ en EF Core), NUNCA concatenar strings. 2) XSS (Cross-Site Scripting): codificar salidas HTML (Razor/JSF lo hacen por defecto) y usar CSP. 3) CSRF (Cross-Site Request Forgery): tokens Anti-CSRF ([ValidateAntiForgeryToken]) y cookies SameSite.",
+      "En .NET proteges usuarios con **ASP.NET Core Identity** y etiquetas **`[Authorize]`**. Y para el examen grábate los 3 engaños web y su escudo: **SQL Injection** → consultas parametrizadas (`@nombre` o `?`); **XSS** (colar código JavaScript) → escapar HTML + cookie `HttpOnly`; **CSRF** (engañarte para enviar una acción) → token Anti-CSRF + cookie `SameSite`.",
     points: 25,
     quiz: {
       question: "¿Cuál es la medida MÁS eficaz para prevenir ataques de Inyección SQL (SQL Injection)?",
@@ -454,9 +454,9 @@ window.CURRICULUM.push(
     langLabel: "Comparativa Examen",
     title: "4.10 Cuadro mental definitivo: Jakarta EE vs .NET",
     analogy:
-      "Jakarta EE y .NET son dos idiomas hermanos para construir edificios corporativos: cambian los nombres de las herramientas, pero las piezas hacen exactamente lo mismo.",
+      "En 1 frase fácil: **Jakarta EE** y **.NET** son dos cajas de LEGO de marcas distintas: las piezas cambian de nombre, pero encajan y hacen exactamente lo mismo.",
     explanation:
-      "Tabla directa 1 a 1 para no dudar en el test: Entorno ejecución: JVM ↔ CLR | Código intermedio: Bytecode (.class) ↔ CIL/MSIL | Empaquetado: .jar / .war / .ear ↔ Ensamblado (.dll / .exe) | Gestor paquetes: Maven / Gradle ↔ NuGet | Capa Web/API: Servlets / JSF / JAX-RS ↔ ASP.NET Core (MVC / Razor / Minimal APIs) | Inyección Dependencias: CDI (@Inject) ↔ DI nativa (IServiceCollection) | Acceso datos bajo nivel: JDBC ↔ ADO.NET | ORM: JPA (Hibernate) ↔ Entity Framework Core | Seguridad: JAAS / Jakarta Security ↔ ASP.NET Core Identity.",
+      "Si ves este tema como parejas espejo, memorizas el doble en la mitad de tiempo: **JVM ↔ CLR**, **Bytecode ↔ CIL**, **Maven ↔ NuGet**, **JDBC ↔ ADO.NET**, **JPA/Hibernate ↔ EF Core** y **CDI ↔ DI nativa de .NET**.",
     points: 30,
     quiz: {
       question: "¿Cuál es la equivalencia directa correcta entre un componente de Jakarta EE y su homólogo en .NET?",
@@ -506,9 +506,9 @@ window.CURRICULUM.push(
     langLabel: "Web / JSON",
     title: "4.11 Filtros Web, Validación (@Valid) y JSON",
     analogy:
-      "Un Filtro (Jakarta) o Middleware (.NET) es el arco detector de metales del aeropuerto: toda persona pasa por él antes de llegar a la puerta de embarque (tu código).",
+      "En 1 frase fácil: Un **Filtro** (Jakarta) o **Middleware** (.NET) es el arco de seguridad del aeropuerto: todo el mundo pasa por él antes de llegar a la puerta de embarque (tu código).",
     explanation:
-      "Antes de que una petición llegue al Servlet o Controlador: 1) En Jakarta EE actúan los Servlet Filters (@WebFilter, método doFilter), equivalentes al Middleware de ASP.NET Core. 2) Para validar formularios/JSON sin llenarlo de 'if' se usa Jakarta Bean Validation (@NotNull, @Size, @Email, @Valid) frente a Data Annotations en .NET ([Required], [StringLength], [EmailAddress]). 3) Para convertir objetos a JSON y viceversa: Jakarta EE incluye JSON-B (mapeo automático, como Jackson) y JSON-P (procesamiento bajo nivel); .NET incluye de serie System.Text.Json (y el clásico Newtonsoft.Json).",
+      "Antes de ejecutar tu código web hay tres ayudantes muy útiles: **Filtros / Middleware** (revisan cada visita en cadena), **Validación con pegatinas** (`@NotNull`, `@Email` en Java; `[Required]`, `[EmailAddress]` en .NET) y **conversores a JSON** (`JSON-B` en Jakarta EE; `System.Text.Json` en .NET).",
     points: 25,
     quiz: {
       question: "¿Qué componente de Jakarta EE intercepta peticiones y respuestas HTTP en cadena de forma equivalente al Middleware de ASP.NET Core?",
@@ -549,9 +549,9 @@ window.CURRICULUM.push(
     langLabel: "SOAP vs REST",
     title: "4.12 Servicios Web: SOAP (JAX-WS) vs REST (JAX-RS) y gRPC",
     analogy:
-      "SOAP es enviar un burofax certificado con sobre rígido XML y contrato notarial (WSDL); REST es enviar un mensaje ligero JSON por WhatsApp usando verbos HTTP; gRPC es una línea directa binaria ultrarrápida entre máquinas.",
+      "En 1 frase fácil: **SOAP** es un burofax formal con sobre XML y contrato (**WSDL**); **REST** es un WhatsApp ligero en **JSON**; **gRPC** es un cable binario ultrarrápido entre servidores.",
     explanation:
-      "Pregunta clásica de oposición: 1) SOAP: protocolo estricto basado SIEMPRE en XML (Envelope, Header, Body), descrito por un contrato WSDL y directorio UDDI. En Jakarta EE se implementa con Jakarta XML Web Services (JAX-WS, anotación @WebService) y en .NET clásico con WCF (hoy CoreWCF). 2) REST: estilo arquitectónico ligero sobre verbos HTTP (GET, POST, PUT, DELETE), sin estado, suele usar JSON; en Jakarta EE es JAX-RS (@Path) y en .NET es ASP.NET Core Web API. 3) gRPC: muy rápido en microservicios .NET/Java usando HTTP/2 y formato binario Protocol Buffers (.proto).",
+      "Dos siglas que NUNCA debes confundir en Jakarta EE: **JAX-WS** (`@WebService`) es para **SOAP** (siempre XML y contrato WSDL), mientras que **JAX-RS** (`@Path`, `@GET`) es para **REST** (ligero, verbos HTTP y JSON). Y **gRPC** usa binario (*Protobuf*) sobre HTTP/2 para ir a máxima velocidad.",
     points: 25,
     quiz: {
       question: "¿Qué especificación de Jakarta EE se utiliza para construir servicios web basados en el protocolo SOAP y contratos WSDL?",
@@ -596,9 +596,9 @@ window.CURRICULUM.push(
     langLabel: "ACID / JTA",
     title: "4.13 Transacciones ACID y Niveles de Aislamiento",
     analogy:
-      "Una transferencia bancaria es todo o nada (Atomicidad): si descuentan 100 € de tu cuenta pero se va la luz antes de sumarlos al destinatario, el banco deshace todo (Rollback) en vez de perder tu dinero.",
+      "En 1 frase fácil: Una **transacción** es una compra todo-o-nada: si te quitan 100 € pero falla al llegar al destino, el banco deshace todo (**Rollback**) para que no pierdas el dinero.",
     explanation:
-      "En persistencia empresarial (JTA / @Transactional en Jakarta EE; BeginTransaction / TransactionScope en .NET), toda transacción cumple ACID: Atomicidad (todo o nada: commit/rollback), Consistencia (datos válidos), Aislamiento (transacciones simultáneas no se pisan) y Durabilidad (persiste ante apagones). De menor a mayor protección, los 4 niveles de aislamiento SQL son: 1) Read Uncommitted (sufre Dirty Read o lectura sucia), 2) Read Committed (evita Dirty Read; por defecto en PostgreSQL/SQL Server/Oracle), 3) Repeatable Read (evita además Non-Repeatable Read), 4) Serializable (aislamiento total, evita también Phantom Read o lecturas fantasma).",
+      "Toda transacción cumple **ACID**: **A**tomicidad (todo o nada: `Commit` o `Rollback`), **C**onsistencia (datos válidos), **A**islamiento (dos personas a la vez no se pisan) y **D**urabilidad (se guarda incluso si se va la luz). En Java se activa con `@Transactional`.",
     points: 30,
     quiz: {
       question: "¿Qué nivel de aislamiento es el MÍNIMO necesario para impedir las 'lecturas sucias' (Dirty Reads: leer datos no confirmados de otra transacción)?",
@@ -640,9 +640,9 @@ window.CURRICULUM.push(
     langLabel: "JVM / CLR",
     title: "4.14 Memoria en Java y .NET: Stack/Heap, Boxing y GC Generacional",
     analogy:
-      "El Stack es tu mesa de trabajo con pósits pequeños que tiras al acabar cada tarea; el Heap es el almacén central donde el camión de limpieza (Garbage Collector) pasa más a menudo por la zona de basura nueva (Gen 0) que por el archivo histórico (Gen 2).",
+      "En 1 frase fácil: El **Stack** es tu mesa con pósits rápidos; el **Heap** es un almacén donde el camión de limpieza (**GC**) pasa mucho por la zona joven (**Gen 0**) y poco por el archivo viejo (**Gen 2**).",
     explanation:
-      "Cómo reparten la memoria Java y .NET: 1) Tipos Valor (int, double, bool, y 'struct' en C#) viven directos y rápidos en el Stack. 2) Tipos Referencia (class, arrays, String) viven en el Heap. Convertir un tipo valor en objeto del Heap se llama Boxing (Autoboxing en Java: int → Integer) y extraerlo Unboxing (tiene coste de rendimiento). 3) Tanto JVM como CLR usan un Garbage Collector Generacional: los objetos nuevos nacen en Generación 0 (en JVM: zona Eden de Young Generation); si sobreviven limpiezas pasan a Gen 1 y finalmente a Gen 2 (Old/Tenured en JVM). En .NET los objetos enormes (>85 KB) van al LOH (Large Object Heap).",
+      "Los datos sencillos (`int`, `bool`, `struct` en C#) viven rápidos en el **Stack**; los objetos grandes (`class`, `String`) viven en el **Heap**. Meter un dato del Stack en una caja del Heap se llama **Boxing** (y sacarlo, **Unboxing**). El Garbage Collector limpia por edades (generaciones) para ir rapidísimo.",
     points: 30,
     quiz: {
       question: "En C# y .NET, ¿qué nombre recibe el proceso de envolver un tipo por valor (ej. `int` en el Stack) dentro de una referencia `object` alojada en el Heap?",

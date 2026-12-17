@@ -49,7 +49,7 @@
     <div class="stats">
       <div class="progress-wrap" aria-label="Progreso del curso">
         <div class="progress-meta">
-          <span id="progress-label">0 / 39 completadas</span>
+          <span id="progress-label">0 / 43 completadas</span>
           <span id="xp-badge" class="xp-badge">0 XP</span>
         </div>
         <div class="progress-track">
@@ -110,9 +110,20 @@
 
         <h2 id="lesson-title"></h2>
 
+        <div class="lesson-reading-guide">
+          <span>🧭 <strong>Cómo leer esta lección:</strong> 1º la idea fácil → 2º el dibujo → 3º paso a paso → 4º claves de examen</span>
+        </div>
+
         <div id="lesson-analogy" class="analogy-box"></div>
 
+        <figure id="lesson-illustration" class="illustration-card hidden" aria-label="Ilustración visual del concepto"></figure>
+
         <div id="lesson-explanation" class="explanation-rich"></div>
+
+        <div id="exam-term-wrap" class="exam-term-wrap hidden">
+          <button id="exam-term-btn" class="btn btn-ghost btn-xs" type="button">🔍 Ver tecnicismo de examen</button>
+          <div id="exam-term-box" class="exam-term-box hidden"></div>
+        </div>
 
         <div id="example-block" class="ide-window example-window hidden">
           <div class="ide-bar">
@@ -132,7 +143,7 @@
         </div>
 
         <div id="exam-traps-box" class="traps-box hidden">
-          <div class="traps-head">⚡ Radar de Examen Oficial (Claves y Trampas Típicas)</div>
+          <div class="traps-head">🎯 Diccionario "Para el examen" (Claves y Trampas Típicas)</div>
           <ul id="exam-traps-list" class="traps-list"></ul>
         </div>
       </div>
@@ -211,6 +222,7 @@
   <script src="data/fase3.js"></script>
   <script src="data/fase4.js"></script>
   <script src="data/guia_estudio.js"></script>
+  <script src="data/ilustraciones.js"></script>
   <script src="data/simulacro.js"></script>
   <script src="app.js"></script>
 </body>
